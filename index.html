@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บไซต์คำไวพจน์</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <div class="main-container">
+
+     <header class="hero">
+        <div class="top">
+          <h1>คลังคำไวพจน์</h1>
+          <p class="subtitle">พิมพ์คำที่สนใจ แล้วเลือกคำเพื่อดูคำไวพจน์</p>
+        </div>
+
+        <form class="searchbox" id="searchform" role="search">
+          <input id="searchinput" type="search" aria-label="ค้นคำ" placeholder="พิมพ์คำที่ต้องการค้นหา เช่น ดาว">
+          <button type="submit">ค้นหา</button>
+        </form>
+      </header>
+      <main class="bar">
+        <section id="results">
+          <p id="status" role="status"></p>
+          <div id="wordcontainer"></div>
+          <button id="more" type="button" hidden>แสดงเพิ่มอีก 20 คำ</button>
+        </section>
+        <section id="detail" hidden>
+          <button id="backclick" type="button">← กลับไปผลค้นหา</button>
+          <div id="synonymcontainer"></div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+:root {
+  --paper: #fcf9f3;
+  --ink: #392e32;
+  --wine: #743b4c;
+  --line: #c8b09e;
+  --serif: "Noto Serif Thai", Thonburi, serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 Sarabun, Tahoma, sans-serif}
+.main-container {max-width: 1080px; margin: auto; padding: clamp(14px,4vw,50px)}
+.hero {
+  position: relative; isolation: isolate; text-align: center; padding: clamp(42px,7vw,84px) 20px;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at center,#fffaf4 12%,#fffaf4e6 44%,transparent 82%),
+    repeating-linear-gradient(90deg,#f4dfdc 0 2px,#faebe5 2px 12px);
+}
+.hero::before {content:""; position:absolute; inset:8px; border:3px double var(--line); pointer-events:none}
+.hero::after {content:"\2766"; position:absolute; bottom:0; left:50%; transform:translate(-50%,50%); background:var(--paper); padding:0 13px; color:var(--wine); line-height:1}
+h1,h3 {font-family:var(--serif); font-weight:600; line-height:1.55; color:var(--wine)}
+h1 {margin:0; font-size:clamp(36px,6vw,64px)}
+.subtitle {margin:2px 0 23px}
+.searchbox {display:flex; width:min(100%,520px); margin:auto; background:white; border:1px solid #967a78; border-radius:7px; padding:4px; gap:5px}
+input,button {font:inherit}
+input {width:0; flex:1; min-width:0; border:0; padding:8px; background:transparent}
+button {color:var(--wine); cursor:pointer; min-height:44px; border:1px solid var(--line); border-radius:4px; background:white; padding:7px 15px}
+.searchbox button {background:var(--wine); color:white; border-color:var(--wine)}
+:focus-visible {outline:3px solid #305e76; outline-offset:2px}
+.bar {margin:32px auto}
+#status {font-weight:600; margin:0 0 12px}
+#wordcontainer,#synonymcontainer {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+#wordcontainer {max-height:55vh; overflow-y:auto; padding:5px}
+.card,.synonym {background:#fffefa; border:1px solid #d8c8bc; border-radius:3px; padding:14px 18px; text-align:left; overflow-wrap:anywhere}
+.card {display:grid; grid-template-columns:1fr auto; align-items:center; color:var(--ink); font-size:19px}
+.card::after {content:"\203a"; grid-column:2; grid-row:1; color:var(--wine)}
+.card small {grid-column:1; font-size:15px}
+button:hover,.card:hover {border-color:var(--wine)}
+.card:hover {background:#faeeeb}
+#more {margin:14px 5px}
+#synonymcontainer {margin-top:14px; border-block:1px solid var(--line); padding:18px 0}
+#synonymcontainer h3,#synonymcontainer p {grid-column:1/-1; margin:0 0 8px}
+#synonymcontainer h3 {font-size:clamp(24px,4vw,32px)}
+@media(max-width:700px) {
+  #wordcontainer,#synonymcontainer {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:410px) {
+  #wordcontainer,#synonymcontainer {grid-template-columns:1fr}
+  .hero {padding-inline:14px}
+  .subtitle {font-size:16px}
+}
+
+/* Rose-gold stationery frame */
+:root {
+  --rose-rule: #b98c78;
+  --rose-tint: #f2e1d9;
+}
+body {
+  background: linear-gradient(90deg,#f1e4dc,var(--paper) 22% 78%,#f1e4dc);
+}
+.main-container {
+  margin: clamp(10px,2.5vw,34px) auto;
+  width: calc(100% - clamp(16px,5vw,64px));
+  min-height: 86vh;
+  padding: clamp(13px,3vw,38px);
+  border: 4px double var(--rose-rule);
+  background: #fffaf4;
+  box-shadow: 0 4px 22px #68453a10;
+}
+.hero::before {
+  border-color: var(--rose-rule);
+  background:
+    radial-gradient(ellipse at top left,transparent 64%,var(--rose-rule) 66% 69%,transparent 72%) top left,
+    radial-gradient(ellipse at top right,transparent 64%,var(--rose-rule) 66% 69%,transparent 72%) top right,
+    radial-gradient(ellipse at bottom left,transparent 64%,var(--rose-rule) 66% 69%,transparent 72%) bottom left,
+    radial-gradient(ellipse at bottom right,transparent 64%,var(--rose-rule) 66% 69%,transparent 72%) bottom right;
+  background-size: 30px 30px;
+  background-repeat: no-repeat;
+}
+.hero::after {background:#fffaf4}
+#results, #detail {
+  padding: clamp(12px,2vw,24px);
+  border: 1px solid var(--rose-rule);
+  background: #fffdfa;
+  box-shadow: inset 0 0 0 4px #fffdfa,inset 0 0 0 5px var(--rose-tint);
+}
+
+#status {border-bottom:1px solid var(--rose-tint); padding:0 4px 10px}
+.card,.synonym {border-inline-start:3px solid #caa497}
+.card:focus-visible,.card:hover {background:#faeeeb; border-inline-start-color:var(--wine)}
+.card:focus-visible {outline-offset:0}
+@media (max-width: 480px) {
+  .main-container {padding:9px}
+  .hero::before {background-size:18px 18px}
+  #results,#detail {padding:10px}
+}
